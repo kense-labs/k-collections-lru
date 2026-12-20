@@ -19,5 +19,11 @@ fn main() {
     // 03: auto-evict on capacity overflow
     assert(collections_lru::put_item(c, 5, 50) == 0 && collections_lru::put_item(c, 6, 60) == 0 && collections_lru::put_item(c, 7, 70) == 0);
     assert(collections_lru::get_item(c, 5, v) == 1 && collections_lru::get_item(c, 7, v) == 0 && v == 70);
+
+    // 04: in-place update of existing key refreshes value & timestamp
+    assert(collections_lru::put_item(c, 7, 77) == 0 && c.count == 2);
+    assert(collections_lru::get_item(c, 7, v) == 0 && v == 77);
+    assert(collections_lru::lru_diagnostic(0) == "ok");
+    assert(collections_lru::lru_diagnostic(1) == "invalid cache capacity or missing key");
     print("E2E OK");
 }
