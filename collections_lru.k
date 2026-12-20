@@ -1,0 +1,66 @@
+namespace collections_lru;
+import std;
+import .internal.core;
+
+struct LruEntry {
+    key: i64 = 0,
+    val: i64 = 0,
+}
+
+struct LruCache {
+    cap:    i64     = 8,
+    count:  i64     = 0,
+    clock:  i64     = 0,
+    keys:   i64[16] = [0; 16],
+    vals:   i64[16] = [0; 16],
+    stamps: i64[16] = [0; 16],
+}
+
+fn lru_diagnostic(rc: i64) -> const u8[:] {
+    if rc == 0 { return "ok"; }
+    if rc == 1 { return "invalid cache capacity or missing key"; }
+    return "cache empty";
+}
+
+fn evict_oldest(c: LruCache&, evicted: LruEntry&) -> i64 {
+    evicted = LruEntry { .. };
+    if c.count == 0 { return 2; }
+    let idx = core::find_oldest_idx(c.stamps, c.count);
+    evicted = LruEntry { key: c.keys[idx], val: c.vals[idx] };
+    let last = c.count - 1;
+    c.keys[idx] = c.keys[last];
+    c.vals[idx] = c.vals[last];
+    c.stamps[idx] = c.stamps[last];
+    c.count -= 1;
+    return 0;
+}
+
+fn put_item(c: LruCache&, key: i64, val: i64) -> i64 {
+    if c.cap < 1 || c.cap > 16 { return 1; }
+    c.clock += 1;
+    let pos = core::find_key(c.keys, c.count, key);
+    if pos >= 0 {
+        c.vals[pos] = val;
+        c.stamps[pos] = c.clock;
+        return 0;
+    }
+    if c.count >= c.cap {
+        var dummy = LruEntry { .. };
+        let _ = evict_oldest(c, dummy);
+    }
+    c.keys[c.count] = key;
+    c.vals[c.count] = val;
+    c.stamps[c.count] = c.clock;
+    c.count += 1;
+    return 0;
+}
+
+fn get_item(c: LruCache&, key: i64, out_val: i64&) -> i64 {
+    out_val = 0;
+    let pos = core::find_key(c.keys, c.count, key);
+    if pos < 0 { return 1; }
+    c.clock += 1;
+    c.stamps[pos] = c.clock;
+    out_val = c.vals[pos];
+    return 0;
+}
