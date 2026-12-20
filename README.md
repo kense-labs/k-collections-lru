@@ -1,6 +1,6 @@
 # k-collections-lru
 
-K0095 · 最近使用缓存 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0095 · 最近使用缓存 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有界最近最少使用(LRU)缓存，按单调访问序号追踪活跃度，淘汰时精确移除最久未访问项并更新计数。
 
@@ -11,7 +11,7 @@ K0095 · 最近使用缓存 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import collections_lru;`：
 
 ```sh
-k add kense-labs/k-collections-lru --version "^0.1.0"
+k add kense-labs/k-collections-lru --version "^0.1.1"
 k lock
 k audit
 ```
