@@ -1,4 +1,4 @@
-namespace core;
+namespace collections_lru_core;
 import std;
 
 fn find_key(keys: i64[16], n: i64, key: i64) -> i64 {

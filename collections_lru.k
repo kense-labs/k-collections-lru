@@ -1,6 +1,6 @@
 namespace collections_lru;
 import std;
-import .internal.core;
+import .internal.collections_lru_core;
 
 struct LruEntry {
     key: i64 = 0,
@@ -25,7 +25,7 @@ fn lru_diagnostic(rc: i64) -> const u8[:] {
 fn evict_oldest(c: LruCache&, evicted: LruEntry&) -> i64 {
     evicted = LruEntry { .. };
     if c.count == 0 { return 2; }
-    let idx = core::find_oldest_idx(c.stamps, c.count);
+    let idx = collections_lru_core::find_oldest_idx(c.stamps, c.count);
     evicted = LruEntry { key: c.keys[idx], val: c.vals[idx] };
     let last = c.count - 1;
     c.keys[idx] = c.keys[last];
@@ -38,7 +38,7 @@ fn evict_oldest(c: LruCache&, evicted: LruEntry&) -> i64 {
 fn put_item(c: LruCache&, key: i64, val: i64) -> i64 {
     if c.cap < 1 || c.cap > 16 { return 1; }
     c.clock += 1;
-    let pos = core::find_key(c.keys, c.count, key);
+    let pos = collections_lru_core::find_key(c.keys, c.count, key);
     if pos >= 0 {
         c.vals[pos] = val;
         c.stamps[pos] = c.clock;
@@ -57,7 +57,7 @@ fn put_item(c: LruCache&, key: i64, val: i64) -> i64 {
 
 fn get_item(c: LruCache&, key: i64, out_val: i64&) -> i64 {
     out_val = 0;
-    let pos = core::find_key(c.keys, c.count, key);
+    let pos = collections_lru_core::find_key(c.keys, c.count, key);
     if pos < 0 { return 1; }
     c.clock += 1;
     c.stamps[pos] = c.clock;
