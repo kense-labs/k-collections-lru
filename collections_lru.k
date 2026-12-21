@@ -67,3 +67,40 @@ inline fn get_item(c: LruCache&, key: i64, out_val: i64&) -> i64 {
     out_val = c.vals[p];
     return 0;
 }
+
+inline fn peek_item(c: LruCache&, key: i64, out_val: i64&) -> i64 {
+    out_val = 0;
+    let pos = collections_lru_core::find_key(c.keys, c.count, key);
+    if pos < 0 { return 1; }
+    out_val = c.vals[pos & 15];
+    return 0;
+}
+
+inline fn contains_key(c: LruCache&, key: i64) -> bool {
+    return collections_lru_core::find_key(c.keys, c.count, key) >= 0;
+}
+
+inline fn remove_item(c: LruCache&, key: i64) -> i64 {
+    let pos = collections_lru_core::find_key(c.keys, c.count, key);
+    if pos < 0 { return 1; }
+    let idx = pos & 15;
+    let last = (c.count - 1) & 15;
+    c.keys[idx] = c.keys[last];
+    c.vals[idx] = c.vals[last];
+    c.stamps[idx] = c.stamps[last];
+    c.count -= 1;
+    return 0;
+}
+
+inline fn clear(c: LruCache&) {
+    c.count = 0;
+    c.clock = 0;
+}
+
+inline fn len(c: LruCache&) -> i64 {
+    return c.count;
+}
+
+inline fn is_empty(c: LruCache&) -> bool {
+    return c.count == 0;
+}

@@ -3,8 +3,16 @@
 建议导入名为 `collections_lru`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-evict_oldest(input, options) -> Result
-lru_diagnostic(error) -> Diagnostic
+put_item(c: LruCache&, key: i64, val: i64) -> i64
+get_item(c: LruCache&, key: i64, out_val: i64&) -> i64
+peek_item(c: LruCache&, key: i64, out_val: i64&) -> i64
+contains_key(c: LruCache&, key: i64) -> bool
+remove_item(c: LruCache&, key: i64) -> i64
+evict_oldest(c: LruCache&, evicted: LruEntry&) -> i64
+clear(c: LruCache&)
+len(c: LruCache&) -> i64
+is_empty(c: LruCache&) -> bool
+lru_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

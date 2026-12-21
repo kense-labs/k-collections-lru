@@ -2,6 +2,12 @@
 
 All notable changes to `k-collections-lru` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `peek_item`, `contains_key`, `remove_item`, `clear`, `len`, and `is_empty` operations to `collections_lru`.
+- Extended E2E tests and verification model to cover the new APIs.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

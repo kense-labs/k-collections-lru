@@ -25,5 +25,11 @@ fn main() {
     assert(collections_lru::get_item(c, 7, v) == 0 && v == 77);
     assert(collections_lru::lru_diagnostic(0) == "ok");
     assert(collections_lru::lru_diagnostic(1) == "invalid cache capacity or missing key");
+    // 05: peek_item, contains_key, remove_item, len, is_empty, clear
+    assert(collections_lru::contains_key(c, 6) && !collections_lru::contains_key(c, 999));
+    assert(collections_lru::peek_item(c, 6, v) == 0 && v == 60 && collections_lru::len(c) == 2 && !collections_lru::is_empty(c));
+    assert(collections_lru::remove_item(c, 6) == 0 && !collections_lru::contains_key(c, 6) && collections_lru::remove_item(c, 6) == 1);
+    collections_lru::clear(c);
+    assert(collections_lru::is_empty(c) && collections_lru::len(c) == 0);
     print("E2E OK");
 }

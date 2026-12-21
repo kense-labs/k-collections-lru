@@ -31,4 +31,13 @@ fn main() {
             k += 1;
         }
     }
+    var c2 = collections_lru::LruCache { cap: 3, .. };
+    let _ = collections_lru::put_item(c2, 1, 100);
+    let _ = collections_lru::put_item(c2, 2, 200);
+    var pv: i64 = 0;
+    let prc = collections_lru::peek_item(c2, 1, pv);
+    let rrc = collections_lru::remove_item(c2, 2);
+    let ok2 = prc == 0 && pv == 100 && rrc == 0 && collections_lru::contains_key(c2, 1) && !collections_lru::contains_key(c2, 2) && collections_lru::len(c2) == 1;
+    collections_lru::clear(c2);
+    law(k, true, ok2, collections_lru::is_empty(c2));
 }
