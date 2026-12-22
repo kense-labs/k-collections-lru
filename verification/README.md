@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `a473c8a879f2df938ec51fcf35cc9e17ee06706e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `694b4a6aa657911a9406c31f13bc6c57b5a40122`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为有界最近最少使用(LRU)缓存，按单调访问序号追踪活跃度，淘汰时精确移除最久未访问项并更新计数。
-- [独立判据及枚举](model.k) 生成 10 个观察值，期望为真的有 8 个，为假的有 2 个。
+- [独立判据及枚举](model.k) 生成 11 个观察值，期望为真的有 9 个，为假的有 2 个。
 - 输入边界为缓存条数 0..4 及不同访问顺序下执行淘汰，核对空表拒绝、淘汰键为最小访问戳与剩余条目完整。
-- 契约文件 SHA-256 为 `0f4cc7e5ee64ae00c1c0b4379bd128847a88692761f04df408aaf2f9aba911d4`。
+- 契约文件 SHA-256 为 `ce83856031b6112f4a7d12ab86e3adcb3b68c3075879e8084328e882e44b36e5`。
 
 ## 结果
 
 ```text
-states: 19 generated, 10 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=9 Evaluate=9
-VERDICT: PASS
 states: 21 generated, 11 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=10 Evaluate=10
+VERDICT: PASS
+states: 23 generated, 12 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=11 Evaluate=11
 VERDICT: PASS
 ```
 
